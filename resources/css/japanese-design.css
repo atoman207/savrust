@@ -1,0 +1,395 @@
+/* Japanese Design System - Mobile First Responsive Design */
+
+/* Japanese Color Palette */
+:root {
+    --japanese-red: #c5282f;
+    --japanese-gold: #c9a96e;
+    --japanese-gold-light: #daa520;
+    --japanese-indigo: #4a5568;
+    --japanese-cream: #f8f6f0;
+    --japanese-sage: #a8b5a0;
+    --japanese-charcoal: #2d3748;
+    --japanese-ink: #1a202c;
+    --japanese-paper: #fefefe;
+    --japanese-bamboo: #8fbc8f;
+}
+
+/* Japanese Typography */
+.japanese-text {
+    font-family: 'Zen Kaku Gothic New', 'Zen Maru Gothic', 'Noto Sans JP', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+}
+
+.japanese-serif {
+    font-family: 'Zen Maru Gothic', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+}
+
+.calligraphic-text {
+    font-family: 'Zen Kaku Gothic New', 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.calligraphic-text::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--japanese-gold), var(--japanese-gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s ease;
+}
+
+.calligraphic-text:hover::after {
+    transform: scaleX(1);
+}
+
+/* Japanese Patterns and Textures */
+.japanese-pattern {
+    position: relative;
+    overflow: hidden;
+}
+
+.japanese-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(201, 169, 110, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(201, 169, 110, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(201, 169, 110, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.washi-texture {
+    background-image: 
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.zen-garden {
+    background: linear-gradient(135deg, var(--japanese-cream) 0%, #f0ede5 100%);
+    position: relative;
+}
+
+.zen-garden::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 30% 30%, rgba(201, 169, 110, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(201, 169, 110, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Sakura Petals Animation */
+.sakura-petal {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 182, 193, 0.6);
+    border-radius: 50% 0;
+    animation: sakura-fall 8s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes sakura-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Japanese Animations */
+@keyframes zen-fade-in {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zen-slide-up {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zen-scale-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes zen-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes zen-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(201, 169, 110, 0);
+    }
+}
+
+@keyframes zen-glow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(201, 169, 110, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(201, 169, 110, 0.8), 0 0 30px rgba(201, 169, 110, 0.6);
+    }
+}
+
+/* Japanese Button Styles */
+.btn-japanese {
+    background: linear-gradient(135deg, var(--japanese-gold), var(--japanese-gold-light));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(201, 169, 110, 0.3);
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-japanese::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-japanese:hover::before {
+    left: 100%;
+}
+
+.btn-japanese:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(201, 169, 110, 0.4);
+}
+
+.btn-japanese:active {
+    transform: translateY(0) scale(1);
+}
+
+/* Japanese Card Styles */
+.card-japanese {
+    background: var(--japanese-paper);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(201, 169, 110, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-japanese::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--japanese-gold), var(--japanese-gold-light));
+}
+
+.card-japanese:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Japanese Form Styles */
+.form-japanese .form-control {
+    border: 2px solid rgba(201, 169, 110, 0.2);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--japanese-paper);
+}
+
+.form-japanese .form-control:focus {
+    border-color: var(--japanese-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+    outline: none;
+}
+
+.form-japanese .form-label {
+    color: var(--japanese-charcoal);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Japanese Section Dividers */
+.section-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--japanese-gold), transparent);
+    margin: 3rem 0;
+    position: relative;
+}
+
+.section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: var(--japanese-gold);
+    border-radius: 50%;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .sakura-petal {
+        width: 4px;
+        height: 4px;
+    }
+    
+    .btn-japanese {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .card-japanese {
+        border-radius: 0.8rem;
+    }
+    
+    .calligraphic-text {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .sakura-petal {
+        width: 3px;
+        height: 3px;
+    }
+    
+    .btn-japanese {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .card-japanese {
+        border-radius: 0.6rem;
+    }
+    
+    .calligraphic-text {
+        font-size: 1.3rem;
+    }
+}
+
+/* Japanese Loading Animation */
+.loading-japanese {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(201, 169, 110, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--japanese-gold);
+    animation: zen-spin 1s ease-in-out infinite;
+}
+
+@keyframes zen-spin {
+    to { 
+        transform: rotate(360deg); 
+    }
+}
+
+/* Japanese Scroll Indicator */
+.scroll-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(201, 169, 110, 0.2);
+    z-index: 1000;
+    --scroll-percent: 0%;
+}
+
+.scroll-indicator::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--japanese-gold), var(--japanese-gold-light));
+    width: var(--scroll-percent);
+    transition: width 0.1s ease;
+}
+
+/* Japanese Hover Effects */
+.hover-zen {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-zen:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(201, 169, 110, 0.2);
+}
+
+/* Japanese Text Selection */
+::selection {
+    background: rgba(201, 169, 110, 0.2);
+    color: var(--japanese-charcoal);
+}
+
+::-moz-selection {
+    background: rgba(201, 169, 110, 0.2);
+    color: var(--japanese-charcoal);
+}
